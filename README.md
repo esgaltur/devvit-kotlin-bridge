@@ -11,6 +11,35 @@ It knows nothing of the game that uses it.
 | Page script | in the post | `web/devvit-loader.js` | Loads the game behind a loading screen with a progress bar. Asks again for files that do not arrive, checks for WebGL, keeps Kotlin's coroutines going where Reddit's apps take the messages a page posts to itself, keeps Compose away from the Cache API (which embedded pages may block), notices lost graphics and a picture that stopped after an error, and reports starts, slow starts, problems, scrolling and the speed of the device |
 | Server | on Reddit's servers (Node) | `server/` | Answers the game's requests in the same message format, turns errors into answers the game understands, writes the page's reports to the app's log, and starts Kotlin/Wasm modules on the server |
 
+```mermaid
+flowchart LR
+    game["Your game<br/>Kotlin/Wasm"]
+    lib["Kotlin library<br/>src/"]
+    client["Client script<br/>devvit-client.ts"]
+    loader["Page script<br/>devvit-loader.js"]
+    routes["Server routes<br/>server/"]
+    reddit["Reddit app or website"]
+    yours["Your server code<br/>Redis, Reddit API"]
+
+    loader -- "starts" --> game
+    game --> lib
+    lib -- "toasts, sharing, login" --> client
+    client --> reddit
+    lib -- "requests" --> routes
+    loader -- "reports" --> routes
+    routes --> yours
+
+    classDef kotlin fill:#7f52ff,stroke:#4b2bb3,color:#ffffff
+    classDef ts fill:#2f74c0,stroke:#1d4c80,color:#ffffff
+    classDef other fill:#e8e8ee,stroke:#8a8a99,color:#1a1a1a
+    class game,lib kotlin
+    class client,loader,routes ts
+    class reddit,yours other
+```
+
+The library, the two scripts and the server routes are this package; the rest is yours or Reddit's. The template has
+[more diagrams](https://github.com/esgaltur/devvit-template-kotlin-wasm/blob/main/docs/HOW_IT_WORKS.md): the start, a request, and the build.
+
 ## What of Reddit's kit is covered
 
 | `@devvit/web/client` | Kotlin |
