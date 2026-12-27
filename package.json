@@ -1,0 +1,64 @@
+{
+  "name": "devvit-kotlin-bridge",
+  "version": "0.1.0",
+  "description": "What a Kotlin/Wasm game needs to run inside a Reddit post (Devvit Web): Kotlin library, page scripts and server routes",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/esgaltur/devvit-kotlin-bridge.git"
+  },
+  "keywords": [
+    "devvit",
+    "reddit",
+    "kotlin",
+    "wasm",
+    "compose-multiplatform"
+  ],
+  "type": "module",
+  "exports": {
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    },
+    "./client": "./dist/web/devvit-client.js",
+    "./loader": "./web/devvit-loader.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "maven",
+    "web/devvit-loader.js",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit && tsc -p web --noEmit",
+    "test": "npm run typecheck && npm run test:kotlin && npm run test:ts",
+    "test:kotlin": "node scripts/gradle.mjs jvmTest wasmJsNodeTest",
+    "test:ts": "tsc && node --test \"build/tsc/**/*.test.js\"",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@devvit/web": ">=0.15.0"
+  },
+  "devDependencies": {
+    "@devvit/web": "0.15.8",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "protobufjs": "^7.6.6",
+    "isomorphic-git": "^1.38.8",
+    "ws": "^8.23.0",
+    "semver": "^7.8.6",
+    "tmp": "^0.2.6",
+    "parse5": "^8.1.1",
+    "dot-object": {
+      "glob": "^15.0.5"
+    }
+  }
+}

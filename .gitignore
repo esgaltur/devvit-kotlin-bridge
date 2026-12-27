@@ -1,0 +1,11 @@
+node_modules/
+/dist/
+/maven/
+/build/
+/*.tgz
+.gradle/
+.kotlin/
+kotlin-js-store/
+.idea/
+.vscode/
+.DS_Store
